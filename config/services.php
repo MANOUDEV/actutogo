@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'wordpress' => [
+        'api_url' => env(
+            'WORDPRESS_API_URL',
+            'https://togoactualite.com/wp-json/wp/v2'
+        ),
+    ],
+
 ];

@@ -17557,3 +17557,38 @@ a.text-primary-hover:hover, button.text-primary-hover:hover {
 }
 /*User CSS*/
 /*# sourceMappingURL=style.css.map */
+.img-header {
+    object-fit: cover;
+    width: 250px;
+    height: 200px;
+    display: block;
+}
+
+/* Grands écrans et ordinateurs */
+@media (min-width: 1200px) {
+    .img-header {
+        height: 200px;
+    }
+}
+
+/* Ordinateurs portables et petites résolutions */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .img-header {
+        height: 190px;
+    }
+}
+
+/* Tablettes */
+@media (min-width: 576px) and (max-width: 991.98px) {
+    .img-header {
+        height: 200px;
+    }
+}
+
+/* Téléphones */
+@media (max-width: 575.98px) {
+    .img-header {
+        width: 100%;
+        height: 220px;
+    }
+}
