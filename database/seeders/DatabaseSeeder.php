@@ -2,24 +2,45 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->command->info('');
+        $this->command->info('==================================================');
+        $this->command->info('       INITIALISATION GÉNÉRALE DE LA BASE');
+        $this->command->info('==================================================');
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        $seeders = [
+            RoleSeeder::class,
+            PermissionSeeder::class,
+            UserSeeder::class,
+            NewsletterSeeder::class,
+            ContactSeeder::class,
+            AuthorSeeder::class,
+            PublicationTypeSeeder::class,
+            MediaTypeSeeder::class,
+            CategorySeeder::class,
+            TagSeeder::class,
+            MediaFileSeeder::class,
+            PublicationSeeder::class,
+            CommentSeeder::class,
+        ];
+
+        foreach ($seeders as $seeder) {
+            $this->command->newLine();
+            $this->command->info('Exécution : ' . class_basename($seeder));
+
+            $this->call($seeder);
+        }
+
+        $this->command->newLine(2);
+        $this->command->info('==================================================');
+        $this->command->info('       INITIALISATION GÉNÉRALE TERMINÉE');
+        $this->command->info('==================================================');
+        $this->command->info('Statut : SUCCÈS');
+        $this->command->info('==================================================');
     }
 }
